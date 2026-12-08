@@ -9,11 +9,28 @@ export interface Trip {
 
     pickup_location: string;
     delivery_location: string;
+    pickup: {
+        name: string;
+        city: string | null;
+        country: string;
+        latitude: number | null;
+        longitude: number | null;
+        precision: "exact" | "city" | "approximate";
+    } | null;
+
+    delivery: {
+        name: string;
+        city: string | null;
+        country: string;
+        latitude: number | null;
+        longitude: number | null;
+        precision: "exact" | "city" | "approximate";
+    } | null;
     cargo_description: string;
 
     trip_date: string;
     departure_time: string;
-    arrival_time: string;
+    arrival_time: string | null;
 
     status: "pending" | "in_progress" | "completed" | "cancelled";
 

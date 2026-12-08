@@ -1,1 +1,53 @@
+
 @import "tailwindcss";
+
+/* WCS Brand Colours */
+:root {
+  --wcs-navy: #111827;
+  --wcs-blue: #1557B0;
+  --wcs-blue-hover: #124A96;
+  --wcs-red: #E3182B;
+
+  /* Interface colours */
+  --wcs-background: #F1F5F9;
+  --wcs-surface: #FFFFFF;
+  --wcs-border: #E2E8F0;
+
+  /* Text colours */
+  --wcs-text: #1E293B;
+  --wcs-muted: #64748B;
+
+  /* Status colours */
+  --wcs-success: #16A34A;
+  --wcs-warning: #D97706;
+  --wcs-danger: #DC2626;
+
+  /* Interface effects */
+  --wcs-radius: 12px;
+  --wcs-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+/* Global application defaults */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--wcs-background);
+    color: var(--wcs-text);
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}

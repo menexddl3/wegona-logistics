@@ -7,6 +7,7 @@ import InvoiceSearch from "../../components/invoices/InvoiceSearch";
 import InvoiceTable from "../../components/invoices/InvoiceTable";
 import AddInvoiceModal from "../../components/invoices/AddInvoiceModal";
 import EditInvoiceModal from "../../components/invoices/EditInvoiceModal";
+import ViewInvoiceModal from "../../components/invoices/ViewInvoiceModal";
 
 function InvoicesPage() {
   const [invoices, setInvoices] = useState<Invoice[]>([]);
@@ -14,6 +15,7 @@ function InvoicesPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedInvoice, setSelectedInvoice] = useState<Invoice | null>(null);
+  const [viewingInvoice, setViewingInvoice] = useState<Invoice | null>(null);
 
   async function loadInvoices() {
     try {
@@ -95,6 +97,7 @@ function InvoicesPage() {
         invoices={filteredInvoices}
         onEdit={(invoice) => {setSelectedInvoice(invoice);}}
         onDelete={handleDeleteInvoice}
+        onView={(invoice) => setViewingInvoice(invoice)}
       />
 
       <EditInvoiceModal
@@ -102,6 +105,12 @@ function InvoicesPage() {
         invoice={selectedInvoice}
         onClose={() => setSelectedInvoice(null)}
         onSaved={loadInvoices}
+      />
+
+      <ViewInvoiceModal
+        isOpen={viewingInvoice !== null}
+        invoice={viewingInvoice}
+        onClose={() => setViewingInvoice(null)}
       />
 
       <AddInvoiceModal

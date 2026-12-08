@@ -12,7 +12,7 @@ function InvoiceTable({
   invoices,
   onEdit,
   onDelete,
-  onView
+  onView,
 }: Props) {
   const getStatusClass = (
     status: Invoice["payment_status"]

@@ -6,6 +6,7 @@ import TripSearch from "../../components/trips/TripSearch";
 import TripHeader from "../../components/trips/TripHeader";
 import AddTripModal from "../../components/vehicles/AddTripModal";
 import EditTripModal from "../../components/trips/EditTripModal";
+import RouteMap from "../../components/trips/RouteMap";
 
 function TripsPage() {
   const [trips, setTrips] = useState<Trip[]>([]);
@@ -85,12 +86,14 @@ function TripsPage() {
     return <div className="p-8">Loading trips...</div>;
   }
 
-  return (
-    <div className="p-8">
+ return (
+    <div className="p-6 md:p-8 space-y-6">
 
         <TripHeader
-          onAddTrip={() => setIsModalOpen(true)}
+            onAddTrip={() => setIsModalOpen(true)}
         />
+
+        <RouteMap trips={trips} />
 
         <TripSearch
           searchTerm={searchTerm}

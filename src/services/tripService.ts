@@ -1,22 +1,49 @@
 import { supabase } from "../lib/supabase";
 
+
 export async function getTrips() {
-  const { data, error } = await supabase
-    .from("trips")
-    .select(`
-      *,
-      customers (customer_name),
-      drivers (full_name),
-      vehicles (registration_number, make, model)
-      `)
-    .order("trip_date", { ascending: false });
+    const { data, error } = await supabase
+        .from("trips")
+        .select(`
+            *,
+            customers (customer_name),
+            drivers (full_name),
+            vehicles (registration_number, make, model),
 
-  if (error) {
-    throw error;
-  }
+            pickup:locations!trips_pickup_location_id_fkey (
+                name,
+                city,
+                country,
+                latitude,
+                longitude,
+                precision
+            ),
 
-  return data;
+            delivery:locations!trips_delivery_location_id_fkey (
+                name,
+                city,
+                country,
+                latitude,
+                longitude,
+                precision
+            )
+        `)
+        .order("trip_date", { ascending: false });
+
+    // if (error) {
+    //     throw error;
+    // }
+
+    // return data;
+      if (error) {
+        throw error;
+     } 
+
+     console.log("SUPABASE TRIPS:", data);
+
+    return data;
 }
+
 
 export async function addTrip(
   customerId: string,
